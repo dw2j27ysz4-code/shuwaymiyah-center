@@ -1,10 +1,14 @@
 package app.shuwaymiyah.center;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.webkit.PermissionRequest;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -25,8 +29,10 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
     private static final int REQ_SAVE = 41;
     private static final int REQ_PICK = 42;
+    private static final int REQ_CAM = 43;
 
     private WebView web;
+    private PermissionRequest pendingCam;
     private String pendingText;
     private ValueCallback<Uri[]> pendingPick;
 
@@ -48,6 +54,32 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
+            /** The page asks for the camera (souvenir photo): grant it, asking Android first if needed. */
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        boolean wantsCamera = false;
+                        for (String r : request.getResources()) {
+                            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsCamera = true;
+                        }
+                        if (!wantsCamera) {
+                            request.deny();
+                            return;
+                        }
+                        if (Build.VERSION.SDK_INT < 23
+                                || checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                        } else {
+                            if (pendingCam != null) pendingCam.deny();
+                            pendingCam = request;
+                            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAM);
+                        }
+                    }
+                });
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
                                              FileChooserParams params) {
@@ -120,6 +152,18 @@ public class MainActivity extends Activity {
             pendingPick.onReceiveValue(result);
             pendingPick = null;
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode != REQ_CAM || pendingCam == null) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+            pendingCam.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        } else {
+            pendingCam.deny();
+        }
+        pendingCam = null;
     }
 
     @SuppressWarnings("deprecation")
