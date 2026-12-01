@@ -329,6 +329,10 @@ html.lock,html.lock body{overflow:hidden}
 .bk:active{background:var(--cyan);color:var(--navy-deep)}
 .bk svg,.tool.home svg{width:22px;height:22px;transform:scaleX(calc(-1 * var(--flip)))}
 .ov-b{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.ov-b.kb .wrap{padding-bottom:55vh}
+.steps-ind{display:flex;gap:8px;margin-inline-start:auto}
+.steps-ind i{width:34px;height:8px;border-radius:3px;background:rgba(255,255,255,.25);transform:skewX(-20deg);transition:background .3s}
+.steps-ind i.on{background:var(--cyan)}
 .ov-b .wrap{padding-block:clamp(20px,3vw,40px)}
 .step{display:none}.step.on{display:block;animation:paneIn .7s var(--ease)}
 .lead-t{font-family:var(--f-display);font-weight:700;color:var(--navy);font-size:clamp(1.6rem,2.6vw,2.6rem);margin-bottom:.4rem}
@@ -579,8 +583,7 @@ textarea.msg:focus{border-color:var(--cyan)}
       <button class="btn wh go" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.5L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg><span data-en="Tap to explore the center">المس للتعرّف على المركز</span></button>
     </div>
     <div class="acts">
-      <button class="btn gh" data-open="visitOv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span data-en="Sign the visitor log">سجّل زيارتك</span></button>
-      <button class="btn gh" data-open="surveyOv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7-1z"/></svg><span data-en="Rate our services">قيّم خدماتنا</span></button>
+      <button class="btn gh" data-open="visitOv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span data-en="Sign in and rate our services">سجّل زيارتك وقيّم خدماتنا</span></button>
       <button class="btn gh" data-open="msgOv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-en="Message to the center">رسالة للمركز</span></button>
     </div>
   </div>
@@ -601,8 +604,7 @@ textarea.msg:focus{border-color:var(--cyan)}
       <button class="sec" data-go="activities" data-en="Activities">الأنشطة</button>
       <button class="sec" data-go="visits" data-en="Visits">الزيارات</button>
       <span class="sep"></span>
-      <button class="act" data-open="visitOv" data-en="Visitor log">سجّل زيارتك</button>
-      <button class="act" data-open="surveyOv" data-en="Rate us">قيّم خدماتنا</button>
+      <button class="act" data-open="visitOv" data-en="Sign in & rate">سجّل زيارتك وقيّم</button>
       <button class="act" data-open="msgOv" data-en="Message">رسالة للمركز</button>
     </nav>
     <div class="tools">
@@ -800,73 +802,39 @@ textarea.msg:focus{border-color:var(--cyan)}
       <p data-en="SME Development Authority · Dhofar Governorate">هيئة تنمية المؤسسات الصغيرة والمتوسطة · محافظة ظفار</p>
     </div>
     <div class="cta rv" style="--d:3">
-      <button class="btn cy" data-open="visitOv"><span data-en="Sign the visitor log">سجّل زيارتك</span></button>
-      <button class="btn gh" data-open="surveyOv"><span data-en="Rate our services">قيّم خدماتنا</span></button>
+      <button class="btn cy" data-open="visitOv"><span data-en="Sign in and rate our services">سجّل زيارتك وقيّم خدماتنا</span></button>
       <button class="btn gh" data-open="msgOv"><span data-en="Message to the center">رسالة للمركز</span></button>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ================= VISITOR LOG ================= -->
+<!-- ================= VISIT + RATING ================= -->
 <div class="ov" id="visitOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="Visitor log">سجّل زيارتك</h2></div>
+  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="Sign in and rate our services">سجّل زيارتك وقيّم خدماتنا</h2><div class="steps-ind" id="vSteps"><i class="on"></i><i></i><i></i></div></div>
   <div class="ov-b"><div class="wrap">
     <div class="step on" data-step="form">
       <div class="lead-t" data-en="Welcome! Tell us about your visit">أهلاً بك، عرّفنا بزيارتك</div>
-      <p class="lead-s" data-en="It takes less than a minute and helps us serve you better.">أقل من دقيقة، وتساعدنا نخدمك بشكل أفضل.</p>
+      <p class="lead-s" data-en="Type your details with the keyboard. Next, you can rate our services.">اكتب بياناتك بالكيبورد، وبعدها تقدر تقيّم خدماتنا.</p>
       <div class="vgrid">
         <div>
-          <label class="field"><span data-en="Name">الاسم</span><input id="vName" type="text" autocomplete="off" data-en-ph="Your name" placeholder="اكتب اسمك"></label>
-          <label class="field"><span data-en="Phone (optional)">رقم الهاتف (اختياري)</span><input id="vPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="9xxxxxxx" dir="ltr" style="text-align:start"></label>
-          <div class="field"><span data-en="You are">أنت</span>
-            <div class="opts" data-group="type">
-              <button class="opt" data-v="رائد أعمال" data-en="Entrepreneur">رائد أعمال</button>
-              <button class="opt" data-v="حرفي" data-en="Craftsperson">حرفي</button>
-              <button class="opt" data-v="صاحب فكرة مشروع" data-en="Has a business idea">صاحب فكرة مشروع</button>
-              <button class="opt" data-v="طالب" data-en="Student">طالب</button>
-              <button class="opt" data-v="جهة حكومية أو خاصة" data-en="Organization">جهة حكومية أو خاصة</button>
-              <button class="opt" data-v="زائر" data-en="Visitor">زائر</button>
-            </div>
-          </div>
+          <label class="field"><span data-en="Name">الاسم</span><input id="vName" type="text" autocomplete="off" enterkeyhint="next" data-en-ph="Your full name" placeholder="اكتب اسمك"></label>
+          <label class="field"><span data-en="Phone (optional)">رقم الهاتف (اختياري)</span><input id="vPhone" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="next" placeholder="9xxxxxxx" dir="ltr" style="text-align:start"></label>
         </div>
         <div>
-          <div class="field"><span data-en="Reason for your visit">سبب الزيارة</span>
-            <div class="opts" data-group="reason">
-              <button class="opt" data-v="استفسار عن خدمات الهيئة" data-en="Ask about Authority services">استفسار عن خدمات الهيئة</button>
-              <button class="opt" data-v="التسجيل في دورة تدريبية" data-en="Register for a course">التسجيل في دورة تدريبية</button>
-              <button class="opt" data-v="طلب دعم حرفي" data-en="Craft support request">طلب دعم حرفي</button>
-              <button class="opt" data-v="زيارة المعرض التسويقي" data-en="Visit the showroom">زيارة المعرض التسويقي</button>
-              <button class="opt" data-v="حجز قاعة" data-en="Book a hall">حجز قاعة</button>
-              <button class="opt" data-v="الاستفسار عن المحلات" data-en="Ask about the shops">الاستفسار عن المحلات</button>
-              <button class="opt" data-v="حضور فعالية" data-en="Attend an event">حضور فعالية</button>
-              <button class="opt" data-v="زيارة رسمية" data-en="Official visit">زيارة رسمية</button>
-              <button class="opt" data-v="أخرى" data-en="Other">أخرى</button>
-            </div>
-          </div>
-          <p class="err" id="vErr"></p>
-          <div class="rowbtns"><button class="btn pri" id="vSave"><span data-en="Save my visit">سجّل الزيارة</span></button></div>
+          <label class="field"><span data-en="Organization or role (optional)">جهة العمل أو الصفة (اختياري)</span><input id="vType" type="text" autocomplete="off" enterkeyhint="next" data-en-ph="e.g. entrepreneur, student, company name" placeholder="مثال: رائد أعمال، طالب، اسم الشركة"></label>
+          <label class="field"><span data-en="Reason for your visit">سبب الزيارة</span><input id="vReason" type="text" autocomplete="off" enterkeyhint="done" data-en-ph="e.g. asking about a training course" placeholder="مثال: الاستفسار عن دورة تدريبية"></label>
         </div>
       </div>
+      <p class="err" id="vErr"></p>
+      <div class="rowbtns"><span class="sp"></span><button class="btn pri" id="vSave"><span data-en="Next: rate our services">التالي: قيّم خدماتنا</span></button></div>
     </div>
-    <div class="step thanks" data-step="done">
-      <div class="big-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3><span data-en="Welcome,">أهلاً بك يا</span> <span id="vThanksName"></span></h3>
-      <p data-en="Your visit is recorded. A team member will be with you shortly.">تم تسجيل زيارتك، وسيكون أحد أعضاء الفريق معك قريباً.</p>
-    </div>
-  </div></div>
-</div>
-
-<!-- ================= SURVEY ================= -->
-<div class="ov" id="surveyOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="Rate our services">قيّم خدماتنا</h2></div>
-  <div class="ov-b"><div class="wrap">
-    <div class="step on" data-step="rate">
+    <div class="step" data-step="rate">
       <div class="svgrid">
         <div class="comb-w" id="comb"></div>
         <div>
           <div class="lead-t" data-en="How was your experience?">كيف كانت تجربتك معنا؟</div>
-          <p class="lead-s" data-en="Tap a cell, then choose a face. Rate as many services as you like.">المس أي خلية ثم اختر الوجه المناسب. قيّم ما تريد من الخدمات.</p>
+          <p class="lead-s" data-en="Tap a service, then choose a face. Rate as many services as you like.">المس أي خدمة ثم اختر الوجه المناسب. قيّم ما تريد من الخدمات.</p>
           <div class="rate">
             <h4 id="rateName"></h4>
             <p data-en="Choose your rating">اختر تقييمك</p>
@@ -874,7 +842,7 @@ textarea.msg:focus{border-color:var(--cyan)}
             <div class="prog" id="prog"></div>
           </div>
           <p class="err" id="sErr"></p>
-          <div class="rowbtns"><button class="btn pri" id="sNext"><span data-en="Next: write a note">التالي: اكتب ملاحظتك</span></button></div>
+          <div class="rowbtns"><button class="btn ol" id="sSkip"><span data-en="Skip rating">تخطّي التقييم</span></button><span class="sp"></span><button class="btn pri" id="sNext"><span data-en="Next: write a note">التالي: اكتب ملاحظتك</span></button></div>
         </div>
       </div>
     </div>
@@ -886,13 +854,13 @@ textarea.msg:focus{border-color:var(--cyan)}
         <button class="btn ol" id="padClear"><span data-en="Clear">مسح</span></button>
         <button class="btn ol" id="sBack"><span data-en="Back">رجوع</span></button>
         <span class="sp"></span>
-        <button class="btn pri" id="sSave"><span data-en="Send">إرسال التقييم</span></button>
+        <button class="btn pri" id="sSave"><span data-en="Finish">إنهاء</span></button>
       </div>
     </div>
     <div class="step thanks" data-step="done">
       <div class="big-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3 data-en="Thank you!">شكراً لك!</h3>
-      <p data-en="Your feedback helps us improve the center's services.">رأيك يساعدنا نطوّر خدمات المركز.</p>
+      <h3><span data-en="Thank you,">شكراً لك يا</span> <span id="vThanksName"></span></h3>
+      <p data-en="Your visit is recorded and your feedback helps us improve the center's services.">سُجّلت زيارتك، ورأيك يساعدنا نطوّر خدمات المركز.</p>
     </div>
   </div></div>
 </div>
@@ -1186,7 +1154,8 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   function appBack(){
     if(modal.classList.contains('open')){closeModal();return true}
     if(openOv){var st=$('.step.on',openOv),s=st?st.getAttribute('data-step'):'';
-      if(openOv.id==='surveyOv'&&s==='note'){showStep(openOv,'rate');return true}
+      if(openOv.id==='visitOv'&&s==='note'){showStep(openOv,'rate');setSteps(2);return true}
+      if(openOv.id==='visitOv'&&s==='rate'){showStep(openOv,'form');setSteps(1);return true}
       if(openOv.id==='msgOv'&&s==='sign'){showStep(openOv,'write');return true}
       var toWelcome=ovFromWelcome;closePanel();if(toWelcome)showWelcome();return true}
     if(!welcome.classList.contains('show')){showWelcome();return true}
@@ -1201,16 +1170,28 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   function optVal(root,group){var s=$('.opts[data-group="'+group+'"] .opt.sel',root);return s?s.getAttribute('data-v'):''}
 
   /* ---------- visitor log ---------- */
-  var vOv=$('#visitOv');bindOpts(vOv);var vDoneT;
-  function resetVisit(){clearTimeout(vDoneT);$('#vName').value='';$('#vPhone').value='';$('#vErr').textContent='';$$('.opt',vOv).forEach(function(o){o.classList.remove('sel')});showStep(vOv,'form')}
+  var vOv=$('#visitOv'),vDoneT,curVisit=null,curVisitor='';
+  function setSteps(n){$$('#vSteps i').forEach(function(d,i){d.classList.toggle('on',i<n)})}
+  function resetVisit(){clearTimeout(vDoneT);curVisit=null;curVisitor='';['#vName','#vPhone','#vType','#vReason'].forEach(function(s){$(s).value=''});$('#vErr').textContent='';resetSurvey();showStep(vOv,'form');setSteps(1)}
+  function trim(s){return String(s||'').replace(/^\s+|\s+$/g,'')}
   $('#vSave').addEventListener('click',function(){
-    var name=$('#vName').value.replace(/^\s+|\s+$/g,''),reason=optVal(vOv,'reason'),type=optVal(vOv,'type');
+    var name=trim($('#vName').value),reason=trim($('#vReason').value);
     if(!name){$('#vErr').textContent=lang==='en'?'Please write your name.':'اكتب اسمك من فضلك.';$('#vName').focus();return}
-    if(!reason){$('#vErr').textContent=lang==='en'?'Please choose the reason for your visit.':'اختر سبب الزيارة من فضلك.';return}
-    var list=ls.get('visitors',[]);list.push({t:stamp(),name:name,phone:$('#vPhone').value.replace(/\s+/g,''),type:type,reason:reason,lang:lang});ls.set('visitors',list);
-    $('#vThanksName').textContent=name;try{document.activeElement.blur()}catch(e){}
-    showStep(vOv,'done');vDoneT=setTimeout(function(){closePanel();showWelcome()},6000);
+    if(!reason){$('#vErr').textContent=lang==='en'?'Please write the reason for your visit.':'اكتب سبب الزيارة من فضلك.';$('#vReason').focus();return}
+    var rec={id:curVisit||String(Date.now()),t:stamp(),name:name,phone:$('#vPhone').value.replace(/\s+/g,''),type:trim($('#vType').value),reason:reason,lang:lang};
+    var list=ls.get('visitors',[]),found=false;list.forEach(function(v,i){if(v.id&&v.id===rec.id){rec.t=v.t;list[i]=rec;found=true}});if(!found)list.push(rec);ls.set('visitors',list);
+    curVisit=rec.id;curVisitor=name;$('#vThanksName').textContent=name;try{document.activeElement.blur()}catch(e){}
+    showStep(vOv,'rate');setSteps(2);renderComb();
   });
+  /* keep the field being typed in above the on-screen keyboard */
+  $$('.ov input, .ov textarea').forEach(function(el){
+    el.addEventListener('focus',function(){var b=el.closest('.ov-b');if(b)b.classList.add('kb');setTimeout(function(){try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){el.scrollIntoView()}},350)});
+    el.addEventListener('blur',function(){var b=el.closest('.ov-b');if(b)setTimeout(function(){if(!b.contains(document.activeElement))b.classList.remove('kb')},150)});
+  });
+  $('#vName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#vPhone').focus()}});
+  $('#vPhone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#vType').focus()}});
+  $('#vType').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#vReason').focus()}});
+  $('#vReason').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#vSave').click()}});
 
   /* ---------- honeycomb survey ---------- */
   var SERVICES=[
@@ -1230,7 +1211,7 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
     {c:'var(--r5)',ar:'ممتاز',en:'Excellent',m:'M13 25c3 6 11 6 14 0z'}
   ];
   function faceSVG(i,big){var f=FACES[i];return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" style="fill:'+f.c+'"/><circle cx="14" cy="16" r="2.4" fill="#fff"/><circle cx="26" cy="16" r="2.4" fill="#fff"/><path d="'+f.m+'" fill="'+(i===4?'#fff':'none')+'" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'}
-  var ratings={},curSvc=0,sOv=$('#surveyOv');
+  var ratings={},curSvc=0,sOv=$('#visitOv');
   function renderComb(){
     var rows=[[0,1,2,3],[4,5,6]],h='';
     rows.forEach(function(r){h+='<div class="comb-r">';r.forEach(function(i){var s=SERVICES[i],rt=ratings[s.k];
@@ -1275,18 +1256,20 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   addEventListener('resize',function(){if(sOv.classList.contains('open'))spad.size();if($('#msgOv').classList.contains('open'))mpad.size()});
 
   var sDoneT;
-  function resetSurvey(){clearTimeout(sDoneT);ratings={};curSvc=0;$('#sErr').textContent='';spad.clear();renderComb();showStep(sOv,'rate')}
+  function resetSurvey(){clearTimeout(sDoneT);ratings={};curSvc=0;$('#sErr').textContent='';spad.clear();renderComb()}
+  function finishVisit(){showStep(sOv,'done');setSteps(3);sDoneT=setTimeout(function(){closePanel();showWelcome()},7000)}
+  $('#sSkip').addEventListener('click',finishVisit);
   $('#sNext').addEventListener('click',function(){
     var n=0;for(var k in ratings)n++;
     if(!n){$('#sErr').textContent=lang==='en'?'Rate at least one service first.':'قيّم خدمة واحدة على الأقل.';return}
-    showStep(sOv,'note');setTimeout(spad.size,60);
+    showStep(sOv,'note');setSteps(3);setTimeout(spad.size,60);
   });
-  $('#sBack').addEventListener('click',function(){showStep(sOv,'rate')});
+  $('#sBack').addEventListener('click',function(){showStep(sOv,'rate');setSteps(2)});
   $('#sSave').addEventListener('click',function(){
-    var id=String(Date.now()),inked=spad.inked(),rec={id:id,t:stamp(),r:ratings,note:inked,lang:lang};
+    var id=String(Date.now()),inked=spad.inked(),rec={id:id,t:stamp(),r:ratings,note:inked,lang:lang,visitor:curVisitor,visit:curVisit};
     var list=ls.get('surveys',[]);list.push(rec);ls.set('surveys',list);
-    if(inked){idb.set('note:'+id,{t:rec.t,img:spad.image(true)})}
-    showStep(sOv,'done');sDoneT=setTimeout(function(){closePanel();showWelcome()},6000);
+    if(inked){idb.set('note:'+id,{t:rec.t,img:spad.image(true),who:curVisitor})}
+    finishVisit();
   });
 
   /* ---------- message to the center: text, optional souvenir photo, pen signature ---------- */
@@ -1403,10 +1386,10 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
         h+='<div class="svbar"><span>'+esc(sv.ar)+'</span><i><em style="width:'+(a/5*100)+'%;background:'+(n?FACES[ci].c:'transparent')+'"></em></i><b>'+(n?a.toFixed(1)+' / 5':'—')+' <small class="muted">('+n+')</small></b></div>'});
       $('#svBars').innerHTML='<div class="muted">عدد التقييمات: '+s.length+' · المتوسط العام: '+avgAll(s).toFixed(1)+' من 5</div>'+h}
     idb.all('note:').then(function(list){if(!list.length){$('#notesBox').innerHTML='<div class="empty">لا توجد ملاحظات مكتوبة بعد.</div>';return}
-      list.sort(function(a,b){return a.k<b.k?1:-1});var nh='<div class="notes">';list.forEach(function(x){nh+='<div class="note"><img src="'+x.v.img+'" alt=""><div>'+esc(x.v.t)+'</div></div>'});$('#notesBox').innerHTML=nh+'</div>'})}
+      list.sort(function(a,b){return a.k<b.k?1:-1});var nh='<div class="notes">';list.forEach(function(x){nh+='<div class="note"><img src="'+x.v.img+'" alt=""><div>'+esc(x.v.t)+(x.v.who?' · '+esc(x.v.who):'')+'</div></div>'});$('#notesBox').innerHTML=nh+'</div>'})}
   $('#expSurvey').addEventListener('click',function(){var s=ls.get('surveys',[]);if(!s.length){toast('لا توجد بيانات للتصدير');return}
-    var head=['التاريخ والوقت'];SERVICES.forEach(function(sv){head.push(sv.ar)});head.push('ملاحظة مكتوبة');var rows=[head];
-    s.forEach(function(r){var row=[r.t];SERVICES.forEach(function(sv){row.push(r.r[sv.k]||'')});row.push(r.note?'نعم':'');rows.push(row)});saveFile('نتائج-الاستبيان-'+today()+'.csv','text/csv',csv(rows))});
+    var head=['التاريخ والوقت','الزائر'];SERVICES.forEach(function(sv){head.push(sv.ar)});head.push('ملاحظة مكتوبة');var rows=[head];
+    s.forEach(function(r){var row=[r.t,r.visitor||''];SERVICES.forEach(function(sv){row.push(r.r[sv.k]||'')});row.push(r.note?'نعم':'');rows.push(row)});saveFile('نتائج-الاستبيان-'+today()+'.csv','text/csv',csv(rows))});
   $('#expNotes').addEventListener('click',function(){idb.all('note:').then(function(list){if(!list.length){toast('لا توجد ملاحظات للتصدير');return}
     var h='<!doctype html><meta charset="utf-8"><title>ملاحظات الزوار</title><body dir="rtl" style="font-family:Tahoma,sans-serif;background:#f6f8fc;padding:24px"><h1 style="color:#0B0B8A">ملاحظات الزوار المكتوبة بالقلم</h1>';
     list.forEach(function(x){h+='<figure style="background:#fff;border:1px solid #e6ebf6;border-radius:12px;padding:12px;margin:0 0 16px"><img src="'+x.v.img+'" style="max-width:100%"><figcaption style="color:#5a6290">'+esc(x.v.t)+'</figcaption></figure>'});
