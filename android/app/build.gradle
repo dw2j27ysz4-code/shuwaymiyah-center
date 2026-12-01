@@ -2,6 +2,12 @@ plugins {
     id 'com.android.application'
 }
 
+// The release key comes from GitHub secrets (KEYSTORE_B64 / KEYSTORE_PASS), so every
+// build is signed the same way and installs over the previous one without losing data.
+def ksFile = System.getenv('KEYSTORE_FILE')
+def ksPass = System.getenv('KEYSTORE_PASS')
+def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
 android {
     namespace 'app.shuwaymiyah.center'
     compileSdk 34
@@ -10,8 +16,27 @@ android {
         applicationId 'app.shuwaymiyah.center'
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode run
+        versionName "1.${run}"
+    }
+
+    signingConfigs {
+        if (ksFile && ksPass) {
+            release {
+                storeFile file(ksFile)
+                storePassword ksPass
+                storeType 'pkcs12'
+                keyAlias 'app'
+                keyPassword ksPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile && ksPass) signingConfig signingConfigs.release
+        }
     }
 
     compileOptions {
