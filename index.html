@@ -315,6 +315,7 @@ html.lock,html.lock body{overflow:hidden}
 </style>
 </head>
 <body>
+<noscript><div style="position:fixed;z-index:100;top:0;right:0;left:0;padding:18px 24px;background:#00C2D6;color:#06065A;font:700 20px/1.6 Tahoma,sans-serif;text-align:center">الصفحة مفتوحة بعارض لا يشغّل الحركة. افتحها من تطبيق المتصفح في الشاشة (Browser) لتعمل الحركة والتفاعل.</div></noscript>
 <div class="welcome show" id="welcome" role="button" tabindex="0" aria-label="المس الشاشة للبدء">
   <div class="grid"></div>
   <div class="sweep" style="top:20%"></div>
@@ -581,12 +582,13 @@ if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Arra
 window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr.push(String(e.message||e))});
 (function(){
   var doc=document.documentElement; doc.classList.add('js');
+  try{
   var hasIO='IntersectionObserver' in window;
   var reduceAsked=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), reduce=false;
   setTimeout(function(){document.body.classList.add('loaded')},150);
 
   /* ---------- counters ---------- */
-  var fmt=new Intl.NumberFormat('en-US',{useGrouping:false});
+  var fmt={format:function(v){return String(v)}};
   function runCount(el){
     var to=+el.dataset.count, plain='plain' in el.dataset, plus='plus' in el.dataset, pct='pct' in el.dataset;
     var from=plain?Math.max(0,to-30):0, dur=plain?1400:1800, t0=null;
@@ -741,6 +743,7 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
     }
     requestAnimationFrame(draw);
   })(0);
+  }catch(err){window.__diagErr.push(String(err&&err.message||err));doc.classList.remove('js');doc.classList.remove('lock');}
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
