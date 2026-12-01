@@ -1,0 +1,44 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bundle the page into the app
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/
+          cp -r images android/app/src/main/assets/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Publish APK as the "app" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk shuwaymiyah-center.apk
+          gh release delete app --yes --cleanup-tag || true
+          gh release create app shuwaymiyah-center.apk \
+            --title "تطبيق مركز ريادة الأعمال بنيابة الشويمية" \
+            --notes "ثبّت الملف shuwaymiyah-center.apk على الشاشة. بناء رقم ${{ github.run_number }}."

@@ -672,6 +672,9 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
+  /* ---------- inside the Android app the page is already full screen ---------- */
+  if(/ShuwaymiyahApp/.test(navigator.userAgent)){var fb=document.getElementById('fsBtn');if(fb)fb.style.display='none'}
+
   /* ---------- fullscreen + wake lock ---------- */
   document.getElementById('fsBtn').addEventListener('click',function(){
     try{if(!document.fullscreenElement){var r=doc.requestFullscreen&&doc.requestFullscreen();if(r&&r.catch)r.catch(function(){})}else{document.exitFullscreen()}}catch(e){}
