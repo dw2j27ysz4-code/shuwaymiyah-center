@@ -50,6 +50,8 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        // Ignore the screen's system font size so the layout keeps the size it was designed for.
+        s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " ShuwaymiyahApp");
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient());
