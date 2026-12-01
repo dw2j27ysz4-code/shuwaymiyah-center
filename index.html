@@ -263,7 +263,11 @@ html.lock,html.lock body{overflow:hidden}
   visibility:hidden;opacity:0;transition:opacity .9s var(--ease),transform 1.2s var(--ease),visibility 0s linear 1.2s}
 .js .welcome.show{visibility:visible;opacity:1;transform:none;transition:opacity .6s var(--ease)}
 .js .welcome.out{transform:scale(1.08);opacity:0}
-.welcome .comb{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%)}
+.welcome .taa{position:absolute;z-index:1;height:auto;pointer-events:none}
+.welcome .taa.t-a{width:clamp(200px,24vw,420px);inset-inline-start:-4%;top:-8%;transform:rotate(-8deg);animation:taaDrift 18s ease-in-out infinite}
+.welcome .taa.t-b{width:clamp(180px,20vw,360px);inset-inline-end:-3%;bottom:-12%;transform:rotate(10deg);animation:taaDrift 22s ease-in-out infinite reverse}
+@keyframes taaDrift{50%{translate:0 -18px}}
+.welcome .comb{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.9;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%)}
 .welcome .sweep{position:absolute;left:-10%;width:120%;height:22vh;background:var(--cyan);transform:skewY(-8deg) translateX(-120%);opacity:.9}
 .welcome .sweep.s2{background:#fff;opacity:.08;height:40vh}
 .welcome.show .sweep{animation:sweep 1.5s var(--ease) both}
@@ -274,6 +278,11 @@ html.lock,html.lock body{overflow:hidden}
 .welcome .hi{font-family:var(--f-display);font-weight:300;font-size:clamp(1.3rem,2.4vw,2.6rem);color:var(--cyan-soft)}
 .welcome .t1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,6.4vw,7rem);line-height:1.08}
 .welcome .t2{font-family:var(--f-display);font-weight:500;font-size:clamp(1.5rem,3.4vw,3.8rem);color:var(--cyan);line-height:1.1}
+.fact-rot{display:flex;align-items:baseline;gap:.7rem;min-height:2.6em;padding:.3em 1.4em;border-radius:14px;background:rgba(255,255,255,.07);transform:skewX(-10deg)}
+.fact-rot > *{transform:skewX(10deg);transition:opacity .5s,transform .6s var(--ease)}
+.fact-rot b{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.6rem);color:var(--cyan);font-variant-numeric:tabular-nums}
+.fact-rot span{font-family:var(--f-display);font-size:clamp(1rem,1.4vw,1.4rem);color:#fff}
+.fact-rot.fade > *{opacity:0;transform:skewX(10deg) translateY(10px)}
 .welcome .loc{font-size:clamp(.95rem,1.3vw,1.3rem);color:rgba(255,255,255,.7)}
 .welcome .w{display:inline-block}
 .welcome.show .ani{animation:riseIn 1.1s var(--ease) both;animation-delay:calc(.5s + var(--i,0) * .13s)}
@@ -293,9 +302,11 @@ html.lock,html.lock body{overflow:hidden}
 .welcome .lang{position:absolute;z-index:4;top:calc(18px + env(safe-area-inset-top,0px));inset-inline-end:18px;padding:.6em 1.2em;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-family:var(--f-display);font-weight:700;color:#fff}
 .welcome .tiles{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none}
 .tile{position:absolute;width:clamp(110px,11vw,190px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
-.tile .hx{position:relative;width:100%;padding-bottom:115.47%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);-webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));animation:floaty 7s ease-in-out infinite}
-.tile .hx > div{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
-.tile svg{width:44%;height:auto;color:var(--cyan)}
+.tile .hx{position:relative;width:100%;padding-bottom:82%;border-radius:18px;transform:skewX(-14deg);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);animation:floatSk 7s ease-in-out infinite}
+.tile .hx::after{content:"";position:absolute;top:-10px;inset-inline-end:16%;width:34%;height:12px;border-radius:3px;background:var(--cyan)}
+@keyframes floatSk{0%,100%{transform:skewX(-14deg)}50%{transform:translateY(-14px) skewX(-14deg)}}
+.tile .hx > div{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;transform:skewX(14deg)}
+.tile svg{width:36%;height:auto;color:var(--cyan)}
 .tile b{font-family:var(--f-display);font-weight:500;font-size:clamp(.8rem,1vw,1.05rem);color:#fff}
 .welcome.show .tile{animation:phIn 1.4s var(--ease) both;animation-delay:calc(1.1s + var(--i,0) * .16s)}
 .tile.t1{inset-inline-start:5%;top:12%}.tile.t2{inset-inline-start:13%;top:44%;width:clamp(90px,9vw,150px)}.tile.t3{inset-inline-start:4%;bottom:8%}
@@ -314,8 +325,9 @@ html.lock,html.lock body{overflow:hidden}
 .ov.open{visibility:visible;opacity:1;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .ov-h{flex:none;display:flex;align-items:center;gap:1rem;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gut-r) 14px var(--gut-l);background:var(--navy);color:#fff}
 .ov-h h2{font-size:clamp(1.2rem,1.8vw,1.7rem);font-weight:700;flex:1}
-.ov-h .x{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
-.ov-h .x svg{width:22px;height:22px}
+.bk{display:inline-flex;align-items:center;gap:.5rem;height:52px;padding:0 1.2rem 0 1rem;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-family:var(--f-display);font-weight:700;font-size:1.02rem}
+.bk:active{background:var(--cyan);color:var(--navy-deep)}
+.bk svg,.tool.home svg{width:22px;height:22px;transform:scaleX(calc(-1 * var(--flip)))}
 .ov-b{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .ov-b .wrap{padding-block:clamp(20px,3vw,40px)}
 .step{display:none}.step.on{display:block;animation:paneIn .7s var(--ease)}
@@ -341,15 +353,17 @@ html.lock,html.lock body{overflow:hidden}
 /* honeycomb survey */
 .svgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
 @media (max-width:1000px){.svgrid{grid-template-columns:1fr}}
-.comb-w{--hw:clamp(118px,11vw,190px);display:flex;flex-direction:column;align-items:center;padding-block:10px}
-.comb-r{display:flex;gap:8px}
-.comb-r + .comb-r{margin-top:calc(var(--hw) * -0.27)}
+.comb-w{--hw:clamp(104px,9.2vw,165px);display:flex;flex-direction:column;align-items:center;padding-block:10px}
+.comb-r{display:flex;gap:14px}
+.comb-r + .comb-r{margin-top:16px}
 .cell{position:relative;width:var(--hw);filter:drop-shadow(0 10px 18px rgba(11,11,138,.14));transition:transform .4s var(--ease)}
-.cell .hx{position:relative;width:100%;padding-bottom:115.47%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);-webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#fff;transition:background .4s}
-.cell .hx > div{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:0 14%;text-align:center}
+.cell .hx{position:relative;width:100%;padding-bottom:118%;border-radius:18px;transform:skewX(-12deg);background:#fff;border:1px solid var(--mist);transition:background .4s,border-color .4s}
+.cell .hx::after{content:"";position:absolute;top:10px;inset-inline-end:12px;width:30%;height:8px;border-radius:3px;background:var(--cyan);opacity:.85}
+.cell.cur .hx,.cell.rated .hx{border-color:transparent}
+.cell .hx > div{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:0 12%;text-align:center;transform:skewX(12deg)}
 .cell svg.ic{width:32%;height:auto;color:var(--cyan);transition:color .3s}
 .cell b{font-family:var(--f-display);font-weight:500;font-size:clamp(.72rem,.85vw,.95rem);line-height:1.3;color:var(--navy)}
-.cell .face{position:absolute;top:17%;left:50%;width:30%;transform:translateX(-50%) scale(0);transition:transform .45s var(--ease)}
+.cell .face{position:absolute;top:14%;left:50%;width:32%;transform:translateX(-50%) scale(0);transition:transform .45s var(--ease)}
 .cell.rated svg.ic{visibility:hidden}
 .cell.rated .face{transform:translateX(-50%) scale(1)}
 .cell.cur{transform:scale(1.08);z-index:2}
@@ -522,7 +536,9 @@ textarea.msg:focus{border-color:var(--cyan)}
 
 <!-- ================= WELCOME ================= -->
 <div class="welcome show" id="welcome">
-  <svg class="comb" aria-hidden="true"><defs><pattern id="hexp" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1.2)"><path d="M28 0 56 16v32L28 64 0 48V16zM28 64v33" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#hexp)"/></svg>
+  <svg class="comb" aria-hidden="true"><defs><pattern id="slashp" width="90" height="46" patternUnits="userSpaceOnUse"><path d="M14 36 34 10h16L30 36z" fill="rgba(255,255,255,.07)"/></pattern></defs><rect width="100%" height="100%" fill="url(#slashp)"/></svg>
+  <svg class="taa t-a" viewBox="0 0 928 1242" aria-hidden="true"><path d="M0 360 470 0l10 275L15 625z" fill="rgba(0,194,214,.16)"/><path d="M80 810 630 395l298 295v290c0 170-128 262-428 262S80 1120 80 980z" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="14"/></svg>
+  <svg class="taa t-b" viewBox="0 0 928 1242" aria-hidden="true"><path d="M0 360 470 0l10 275L15 625z" fill="rgba(0,194,214,.12)"/><path d="M80 810 630 395l298 295v290c0 170-128 262-428 262S80 1120 80 980z" fill="rgba(255,255,255,.05)"/></svg>
   <div class="sweep" style="top:20%"></div>
   <div class="sweep s2" style="top:48%"></div>
   <div class="chipsfl" aria-hidden="true">
@@ -558,6 +574,7 @@ textarea.msg:focus{border-color:var(--cyan)}
     <div class="t1"><span class="w ani" style="--i:4" data-en="Entrepreneurship">مركز</span> <span class="w ani" style="--i:5" data-en="Center">ريادة</span> <span class="w ani" style="--i:6" data-en="">الأعمال</span></div>
     <div class="t2"><span class="w ani" style="--i:7" data-en="Al Shuwaymiyah">بنيابة</span> <span class="w ani" style="--i:8" data-en="">الشويمية</span></div>
     <div class="loc ani" style="--i:10" data-en="Dhofar Governorate · Wilayat of Shalim and the Hallaniyat Islands">محافظة ظفار · ولاية شليم وجزر الحلانيات</div>
+    <div class="fact-rot ani" style="--i:11" id="factRot"><b id="factNum"></b><span id="factTxt"></span></div>
     <div class="acts">
       <button class="btn wh go" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.5L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg><span data-en="Tap to explore the center">المس للتعرّف على المركز</span></button>
     </div>
@@ -589,6 +606,7 @@ textarea.msg:focus{border-color:var(--cyan)}
       <button class="act" data-open="msgOv" data-en="Message">رسالة للمركز</button>
     </nav>
     <div class="tools">
+      <button class="tool home" data-home title="رجوع للشاشة الترحيبية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="tool" data-lang-toggle title="English">EN</button>
       <button class="tool" id="tourBtn" title="العرض التلقائي">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
@@ -792,7 +810,7 @@ textarea.msg:focus{border-color:var(--cyan)}
 
 <!-- ================= VISITOR LOG ================= -->
 <div class="ov" id="visitOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><h2 data-en="Visitor log">سجّل زيارتك</h2><button class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="Visitor log">سجّل زيارتك</h2></div>
   <div class="ov-b"><div class="wrap">
     <div class="step on" data-step="form">
       <div class="lead-t" data-en="Welcome! Tell us about your visit">أهلاً بك، عرّفنا بزيارتك</div>
@@ -841,7 +859,7 @@ textarea.msg:focus{border-color:var(--cyan)}
 
 <!-- ================= SURVEY ================= -->
 <div class="ov" id="surveyOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><h2 data-en="Rate our services">قيّم خدماتنا</h2><button class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="Rate our services">قيّم خدماتنا</h2></div>
   <div class="ov-b"><div class="wrap">
     <div class="step on" data-step="rate">
       <div class="svgrid">
@@ -881,7 +899,7 @@ textarea.msg:focus{border-color:var(--cyan)}
 
 <!-- ================= MESSAGE TO THE CENTER ================= -->
 <div class="ov" id="msgOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><h2 data-en="A message to the center">رسالة للمركز</h2><button class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2 data-en="A message to the center">رسالة للمركز</h2></div>
   <div class="ov-b"><div class="wrap">
     <div class="step on" data-step="write">
       <div class="lead-t" data-en="Leave us a message">اترك لنا رسالة</div>
@@ -932,7 +950,7 @@ textarea.msg:focus{border-color:var(--cyan)}
 
 <!-- ================= STAFF PANEL ================= -->
 <div class="ov" id="adminOv" role="dialog" aria-modal="true">
-  <div class="ov-h"><h2>لوحة تحكم الموظفين</h2><button class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ov-h"><button class="bk" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button><h2>لوحة تحكم الموظفين</h2></div>
   <div class="ov-b" dir="rtl" lang="ar"><div class="wrap">
     <div class="step on" data-step="pin">
       <div class="pinbox">
@@ -993,7 +1011,7 @@ textarea.msg:focus{border-color:var(--cyan)}
         <div class="sec-t">لغة البداية</div>
         <div class="opts" id="langDef"><button class="opt" data-v="ar">العربية</button><button class="opt" data-v="en">English</button></div>
         <div class="sec-t">مدة الرجوع للشاشة الترحيبية عند عدم اللمس</div>
-        <div class="opts" id="idleDef"><button class="opt" data-v="30">30 ثانية</button><button class="opt" data-v="60">دقيقة</button><button class="opt" data-v="120">دقيقتان</button><button class="opt" data-v="300">5 دقائق</button></div>
+        <div class="opts" id="idleDef"><button class="opt" data-v="30">30 ثانية</button><button class="opt" data-v="45">45 ثانية</button><button class="opt" data-v="60">دقيقة</button><button class="opt" data-v="120">دقيقتان</button><button class="opt" data-v="300">5 دقائق</button></div>
         <div class="sec-t">معلومات تقنية</div>
         <div class="diagbox" id="diagBox"></div>
       </div>
@@ -1148,8 +1166,10 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   /* ---------- full-screen panels ---------- */
   var openOv=null;
   function showStep(ov,name){$$('.step',ov).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-step')===name)});var b=$('.ov-b',ov);if(b)b.scrollTop=0}
+  var ovFromWelcome=false;
   function openPanel(id){
     closeModal();var ov=document.getElementById(id);if(!ov)return;
+    if(!openOv)ovFromWelcome=welcome.classList.contains('show');
     if(welcome.classList.contains('show')){welcome.classList.remove('show');welcome.classList.add('out');replayHero()}
     if(openOv&&openOv!==ov)closePanel(true);
     if(id==='visitOv')resetVisit();if(id==='msgOv')resetMsg();if(id==='surveyOv')resetSurvey();if(id==='adminOv')resetPin();
@@ -1162,6 +1182,19 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
     try{if(document.activeElement)document.activeElement.blur()}catch(e){}
   }
   $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){openPanel(b.getAttribute('data-open'))})});
+  /* one back action for every page: the header button, the screen's back key, and Escape */
+  function appBack(){
+    if(modal.classList.contains('open')){closeModal();return true}
+    if(openOv){var st=$('.step.on',openOv),s=st?st.getAttribute('data-step'):'';
+      if(openOv.id==='surveyOv'&&s==='note'){showStep(openOv,'rate');return true}
+      if(openOv.id==='msgOv'&&s==='sign'){showStep(openOv,'write');return true}
+      var toWelcome=ovFromWelcome;closePanel();if(toWelcome)showWelcome();return true}
+    if(!welcome.classList.contains('show')){showWelcome();return true}
+    return false;
+  }
+  window.appBack=appBack;
+  $$('[data-back]').forEach(function(b){b.addEventListener('click',appBack)});
+  $$('[data-home]').forEach(function(b){b.addEventListener('click',function(){showWelcome()})});
   $$('[data-close]').forEach(function(b){b.addEventListener('click',function(){closePanel()})});
 
   function bindOpts(root){$$('.opts[data-group]',root).forEach(function(g){$$('.opt',g).forEach(function(o){o.addEventListener('click',function(){$$('.opt',g).forEach(function(x){x.classList.remove('sel')});o.classList.add('sel')})})})}
@@ -1199,7 +1232,7 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   function faceSVG(i,big){var f=FACES[i];return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" style="fill:'+f.c+'"/><circle cx="14" cy="16" r="2.4" fill="#fff"/><circle cx="26" cy="16" r="2.4" fill="#fff"/><path d="'+f.m+'" fill="'+(i===4?'#fff':'none')+'" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'}
   var ratings={},curSvc=0,sOv=$('#surveyOv');
   function renderComb(){
-    var rows=[[0,1],[2,3,4],[5,6]],h='';
+    var rows=[[0,1,2,3],[4,5,6]],h='';
     rows.forEach(function(r){h+='<div class="comb-r">';r.forEach(function(i){var s=SERVICES[i],rt=ratings[s.k];
       h+='<button class="cell'+(rt?' rated':'')+(i===curSvc?' cur':'')+'" data-i="'+i+'" style="--rc:'+(rt?FACES[rt-1].c:'#fff')+'"><div class="hx"><div><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+s.ic+'</svg><b>'+esc(lang==='en'?s.en:s.ar)+'</b></div></div><div class="face">'+(rt?faceSVG(rt-1):'')+'</div></button>'});h+='</div>'});
     var comb=$('#comb');comb.innerHTML=h;
@@ -1395,7 +1428,7 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   $('#photoInput').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f||!photoKey)return;var rd=new FileReader();
     rd.onload=function(){var im=new Image();im.onload=function(){var m=1400,w=im.width,h=im.height,sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var url=c.toDataURL('image/jpeg',.85);
       idb.set('photo:'+photoKey,url).then(function(){applyPhoto(photoKey,url);renderPhotos();toast('تم تغيير الصورة')})};im.src=rd.result};rd.readAsDataURL(f)});
-  function renderSet(){var l=ls.get('lang','ar'),id=String(ls.get('idle',60));$$('#langDef .opt').forEach(function(o){o.classList.toggle('sel',o.getAttribute('data-v')===l)});$$('#idleDef .opt').forEach(function(o){o.classList.toggle('sel',o.getAttribute('data-v')===id)});
+  function renderSet(){var l=ls.get('lang','ar'),id=String(ls.get('idle',45));$$('#langDef .opt').forEach(function(o){o.classList.toggle('sel',o.getAttribute('data-v')===l)});$$('#idleDef .opt').forEach(function(o){o.classList.toggle('sel',o.getAttribute('data-v')===id)});
     function sup(p,v){try{return CSS.supports(p,v)?'yes':'NO'}catch(e){return '?'}}
     $('#diagBox').textContent=['app: '+(/ShuwaymiyahApp/.test(navigator.userAgent)?'Android app':'browser'),'browser: '+navigator.userAgent,'screen: '+innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1),'IntersectionObserver: '+(hasIO?'yes':'NO'),'PointerEvent: '+(window.PointerEvent?'yes':'NO'),'IndexedDB: '+(window.indexedDB?'yes':'NO'),'clip-path: '+sup('clip-path','polygon(0 0,1px 0,0 1px)'),'clamp: '+sup('font-size','clamp(1px,1vw,2px)'),'errors: '+(window.__diagErr.length?window.__diagErr.join(' | '):'none')].join('\n')}
   $$('#langDef .opt').forEach(function(o){o.addEventListener('click',function(){ls.set('lang',o.getAttribute('data-v'));renderSet();toast('تم الحفظ')})});
@@ -1410,6 +1443,9 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
 
   /* ---------- welcome screen: stays until someone presses its button ---------- */
   var welcome=$('#welcome');
+  var FACTS=[['visitors','+','زائر لفعاليات المركز','visitors at the center\'s events'],['trainees','+','متدرب في الدورات','trainees in our courses'],['craftApproved','','طلب دعم حرفي معتمد','approved craft support requests'],['crActive','','سجلاً تجارياً نشطاً في الشويمية','active commercial records in Al Shuwaymiyah'],['smesRegistered','','مؤسسة مسجّلة بالهيئة','businesses registered with the Authority']],factI=0;
+  function showFact(){var f=FACTS[factI%FACTS.length],r=$('#factRot');r.classList.add('fade');setTimeout(function(){$('#factNum').textContent=S[f[0]]+f[1];$('#factTxt').textContent=lang==='en'?f[3]:f[2];r.classList.remove('fade')},450);factI++}
+  setInterval(function(){if(welcome.classList.contains('show'))showFact()},4500);
   function replayHero(){document.body.classList.remove('loaded');$$('.hero .rv').forEach(function(el){el.classList.remove('in')});setTimeout(function(){document.body.classList.add('loaded');$$('.hero .rv').forEach(function(el){el.classList.add('in');countIn(el)})},250)}
   function showWelcome(){
     closeModal();if(openOv)closePanel(true);stopTour();
@@ -1429,16 +1465,16 @@ window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr
   tourBtn.addEventListener('click',function(e){e.stopPropagation();if(touring)stopTour();else startTour()});
 
   /* ---------- idle: return to the welcome screen ---------- */
-  function armIdle(){clearTimeout(idleTimer);if(touring)return;var sec=+ls.get('idle',60)||60;var adm=openOv===aOv;idleTimer=setTimeout(function(){if(!welcome.classList.contains('show')||openOv)showWelcome()},(adm?300:sec)*1000)}
+  function armIdle(){clearTimeout(idleTimer);if(touring)return;var sec=+ls.get('idle',45)||45;var adm=openOv===aOv;idleTimer=setTimeout(function(){if(!welcome.classList.contains('show')||openOv)showWelcome()},(adm?300:sec)*1000)}
   ['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){addEventListener(ev,function(e){
     if(e.target&&e.target.closest&&e.target.closest('#tourBtn'))return;
     if(touring&&ev!=='scroll'&&performance.now()>ignoreUntil)stopTour();
     armIdle();
   },{passive:true})});
   armIdle();
-  addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal()}});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){appBack()}});
 
-  var startLang=ls.get('lang','ar');setLang(startLang);
+  var startLang=ls.get('lang','ar');setLang(startLang);showFact();
 
   /* ---------- hero sky ---------- */
   var cv=$('#sky'),cx=cv.getContext('2d'),W,H,shapes=[];

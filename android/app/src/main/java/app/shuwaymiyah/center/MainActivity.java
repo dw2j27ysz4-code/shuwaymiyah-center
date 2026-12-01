@@ -154,6 +154,13 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** The screen's back key steps back inside the page (and never closes the app). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        web.evaluateJavascript("window.appBack&&window.appBack()", null);
+    }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
