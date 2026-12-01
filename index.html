@@ -248,11 +248,27 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .rail{position:fixed;top:0;inset-inline:0;height:3px;z-index:70;pointer-events:none}
 .rail i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),#5DE6F2);transform-origin:right;transform:scaleX(0)}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .rv-x,.js .hero h1 .w,.js .mark img{opacity:1!important;transform:none!important;filter:none!important}
-  html{scroll-behavior:auto}
+/* Fallbacks for older screen browsers (no inset / aspect-ratio / clamp) */
+@supports not (inset:0){
+  .bar{top:0;right:0;left:0}
+  #sky,.mark .halo,.stage img,.card .ph img,.close .stripes,.modal,.fact::before,.hb i::after{top:0;right:0;bottom:0;left:0}
+  .mark img{top:10%;left:4%;right:4%;bottom:10%}
+  .waves{right:0;bottom:0;left:0}
 }
+@supports not (aspect-ratio:1/1){
+  .mark{height:0;padding-bottom:100%}
+  .stage{height:0;padding-bottom:133.8%;max-height:none}
+  .card .ph{height:0;padding-bottom:47.6%}
+  .modal .box img{height:52vw;max-height:60vh}
+}
+@supports not (font-size:clamp(1px,1vw,2px)){
+  body{font-size:18px}
+  .hero h1{font-size:96px}.head h2{font-size:52px}.pane h3{font-size:38px}
+  .stat .num{font-size:64px}.stat.lead .num{font-size:88px}.big .num{font-size:84px}
+  .fact .num{font-size:40px}.card .yr{font-size:34px}.close h2{font-size:52px}
+}
+/* diagnostic panel: tap the logo in the top bar 5 times */
+.diag{position:fixed;z-index:99;left:16px;bottom:16px;max-width:min(560px,calc(100% - 32px));padding:16px 18px;border-radius:14px;background:#06065A;color:#fff;font:14px/1.6 monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -495,10 +511,13 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 <div class="pill" id="pill"><i></i>العرض التلقائي يعمل · المس الشاشة للإيقاف</div>
 
 <script>
+if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach}
+window.__diagErr=[];window.addEventListener('error',function(e){window.__diagErr.push(String(e.message||e))});
 (function(){
   var doc=document.documentElement; doc.classList.add('js');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add('loaded')},60)});
+  var hasIO='IntersectionObserver' in window;
+  var reduceAsked=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), reduce=false;
+  setTimeout(function(){document.body.classList.add('loaded')},150);
 
   /* ---------- counters ---------- */
   var fmt=new Intl.NumberFormat('en-US',{useGrouping:false});
@@ -513,11 +532,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
   function countIn(root){root.querySelectorAll('[data-count]').forEach(runCount)}
 
   /* ---------- reveal on scroll (re-arms so a kiosk loop replays) ---------- */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  var io=hasIO?new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){e.target.classList.add('in');countIn(e.target)}
     else if(e.boundingClientRect.top>0){e.target.classList.remove('in')}
-  })},{threshold:.18});
-  document.querySelectorAll('.rv,.rv-x').forEach(function(el){io.observe(el)});
+  })},{threshold:.18}):null;
+  document.querySelectorAll('.rv,.rv-x').forEach(function(el){if(io){io.observe(el)}else{setTimeout(function(){el.classList.add('in');countIn(el)},300)}});
   setTimeout(function(){document.querySelectorAll('.hero .rv').forEach(function(el){el.classList.add('in');countIn(el)})},400);
 
   /* ---------- top bar, nav and progress ---------- */
@@ -533,7 +552,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
     navBtns.forEach(function(b){b.classList.toggle('on',b.dataset.go===cur)});
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-  function go(id){var el=document.getElementById(id);if(el)window.scrollTo({top:el.offsetTop-(id==='hero'?0:20),behavior:reduce?'auto':'smooth'})}
+  function go(id){var el=document.getElementById(id);if(!el)return;var y=el.offsetTop-(id==='hero'?0:20);try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}}
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
 
   /* ---------- rooms: tap to light ---------- */
@@ -561,7 +580,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
   }
   tabs.forEach(function(t,k){t.addEventListener('click',function(){showAct(k);pausedUntil=performance.now()+20000})});
   document.getElementById('nextAct').addEventListener('click',function(){showAct(act+1);pausedUntil=performance.now()+20000});
-  new IntersectionObserver(function(es){es.forEach(function(e){actVisible=e.isIntersecting;if(actVisible){showAct(act)}})},{threshold:.35}).observe(document.getElementById('activities'));
+  if(hasIO){new IntersectionObserver(function(es){es.forEach(function(e){actVisible=e.isIntersecting;if(actVisible){showAct(act)}})},{threshold:.35}).observe(document.getElementById('activities'))}else{actVisible=true}
   (function loop(now){
     if(actVisible&&now>pausedUntil){
       var p=Math.min(1,(now-t0)/DUR);
@@ -613,6 +632,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
     armIdle();
   },{passive:true})});
   armIdle();
+
+  /* ---------- diagnostics: tap the top-bar logo 5 times ---------- */
+  var taps=0,tapT=0;document.querySelector('.bar .brand').addEventListener('click',function(){var n=Date.now();taps=(n-tapT<1500)?taps+1:1;tapT=n;if(taps<5)return;taps=0;var old=document.getElementById('diag');if(old){old.parentNode.removeChild(old);return}
+    function sup(p,v){try{return CSS.supports(p,v)?'yes':'NO'}catch(e){return '?'}}
+    var d=document.createElement('div');d.id='diag';d.className='diag';d.textContent=['DIAGNOSTIC  (tap logo 5x to close)','browser: '+navigator.userAgent,'screen: '+innerWidth+'x'+innerHeight+' @'+(devicePixelRatio||1),'javascript: running','reduce-motion setting: '+(reduceAsked?'ON (ignored)':'off'),'IntersectionObserver: '+(hasIO?'yes':'NO'),'inset: '+sup('inset','0'),'aspect-ratio: '+sup('aspect-ratio','1/1'),'clamp: '+sup('font-size','clamp(1px,1vw,2px)'),'errors: '+(window.__diagErr.length?window.__diagErr.join(' | '):'none')].join(String.fromCharCode(10));document.body.appendChild(d)});
 
   /* ---------- hero sky: drifting parallelograms, the Riyada mark in motion ---------- */
   var cv=document.getElementById('sky'),cx=cv.getContext('2d'),W,H,dpr,shapes=[];
