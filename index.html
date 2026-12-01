@@ -287,6 +287,9 @@ html.lock,html.lock body{overflow:hidden}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(0,194,214,.7)}100%{box-shadow:0 0 0 34px rgba(0,194,214,0)}}
 .welcome .go svg{animation:tapHand 1.6s ease-in-out infinite}
 @keyframes tapHand{50%{transform:translateY(-4px) scale(.92)}}
+.welcome .wgear{position:absolute;z-index:4;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-start:18px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);transition:color .3s,border-color .3s}
+.welcome .wgear:active{color:#fff;border-color:#fff}
+.welcome .wgear svg{width:24px;height:24px}
 .welcome .lang{position:absolute;z-index:4;top:calc(18px + env(safe-area-inset-top,0px));inset-inline-end:18px;padding:.6em 1.2em;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-family:var(--f-display);font-weight:700;color:#fff}
 .welcome .tiles{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none}
 .tile{position:absolute;width:clamp(110px,11vw,190px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
@@ -548,6 +551,7 @@ textarea.msg:focus{border-color:var(--cyan)}
       <b data-en="Launch">انطلاق</b></div></div></div>
   </div>
   <button class="lang" data-lang-toggle>English</button>
+  <button class="wgear" data-open="adminOv" aria-label="لوحة التحكم" title="لوحة التحكم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <div class="inner">
     <img class="logo ani adm" src="images/image2.png" alt="ريادة">
     <div class="hi ani" style="--i:3" data-en="Welcome to">أهلاً وسهلاً بكم في</div>
@@ -589,6 +593,7 @@ textarea.msg:focus{border-color:var(--cyan)}
       <button class="tool" id="tourBtn" title="العرض التلقائي">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       </button>
+      <button class="tool" data-open="adminOv" title="لوحة التحكم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="tool" id="fsBtn" title="ملء الشاشة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
